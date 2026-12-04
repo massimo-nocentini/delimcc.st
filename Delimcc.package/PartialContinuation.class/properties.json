@@ -10,7 +10,8 @@
 		"prompt",
 		"template",
 		"originals",
-		"bottom"
+		"bottom",
+		"spent"
 	],
 	"name" : "PartialContinuation",
 	"type" : "normal"

@@ -1,5 +1,5 @@
 controlling
 during: aBlock
-	"Evaluate aBlock with me as the binding of my dynVar: this context is what DelimitedDynamicVariable>>#bindingIfNone: looks for, so I only evaluate aBlock."
+	"Evaluate aBlock with me as the binding of my dynVar: this context is what DelimitedDynamicVariable>>#bindingIfNone: looks for. aBlock runs in an on:do: of DelimccFrameMarker, which nothing signals, so that the search goes natively from handler frame to handler frame (DelimccFrameMarker)."
 
-	^ aBlock value
+	^ aBlock on: DelimccFrameMarker do: [ :marker | marker pass ]

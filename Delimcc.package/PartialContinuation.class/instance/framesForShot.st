@@ -8,6 +8,10 @@ framesForShot
 	from := nil.
 	"No send since template was tested, so a single invocation takes my contexts, even when other processes invoke me too: they wait for my template."
 	top ifNil: [
+		spent ifNotNil: [
+			^ DelimccSpentContinuationError new
+				  continuation: self;
+				  signal ].
 		self awaitTemplate.
 		^ self framesForShot ].
 	"An error or a terminate in the copier gives my contexts back, so that I stay invocable."

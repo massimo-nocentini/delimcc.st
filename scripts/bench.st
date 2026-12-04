@@ -3,7 +3,7 @@ Run it in an image where Delimcc and Delimcc-Tests are loaded, for example
   pharo --headless X.image --no-default-preferences st --quit scripts/bench.st
 It prints one line per benchmark, the best of DCC_REPS runs (5 by default) in ms, after a warm-up run.
 Compare two versions by running it in an image of each one, on a quiet machine, pinned to one core (taskset -c N).
-B1-B9 are those of the review fixes, P1-P7 those of the copy-on-reuse experiment, X1-X2 continuations invoked once over slices with closures (review-perf 1), C1-C5 those of callcc (review-control)."
+B1-B9 are those of the review fixes, P1-P7 those of the copy-on-reuse experiment, X1-X2 continuations invoked once over slices with closures (review-perf 1), C1-C5 those of callcc (review-control), D1-D2 the search of a binding (dref) and X3 X2 with PartialContinuation>>#valueOnce: (when the code has it)."
 | log reps best deep k subject |
 log := [ :line | Stdio stdout nextPutAll: line asString; lf; flush ].
 reps := (OSEnvironment current at: 'DCC_REPS' ifAbsent: [ '5' ]) asNumber.
@@ -73,4 +73,21 @@ best value: 'C5 callcc loop re-entered 1000 times' value: [
 	     kc := kk.
 	     0 ] callcc.
 	m < 1000 ifTrue: [ kc value: m + 1 ].
-	m ] reset ]
+	m ] reset ].
+#( 10 100 1000 ) do: [ :d |
+	| v |
+	v := DelimitedDynamicVariable default: 0.
+	best value: 'D1 dlet: + dref ' , d printString , ' frames below, on fresh frames, x' , (100000 // d) printString value: [
+		(100000 // d) timesRepeat: [ v dlet: 1 in: [ deep value: d value: [ v dref ] ] ] ] ].
+#( 10 100 1000 ) do: [ :d |
+	| v |
+	v := DelimitedDynamicVariable default: 0.
+	best value: 'D2 1000 drefs ' , d printString , ' frames below the binding, one stack' value: [
+		v dlet: 1 in: [ deep value: d value: [ 1000 timesRepeat: [ v dref ] ] ] ] ].
+(PartialContinuation includesSelector: #valueOnce:) ifTrue: [
+	best value: 'X3 X2 with valueOnce:' value: [
+		10 timesRepeat: [
+			k := [
+			     subject new walk: 10 do: [ :x | [ :kk | kk ] shift ].
+			     nil ] reset.
+			[ k isNil ] whileFalse: [ k := k valueOnce: nil ] ] ] ]

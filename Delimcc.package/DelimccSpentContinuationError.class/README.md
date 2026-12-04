@@ -1,0 +1,1 @@
+I am signalled by the invocation of a `PartialContinuation` that `PartialContinuation>>#valueOnce:` has run: that invocation ran its own contexts, without keeping their template, so nothing is left to run again.
