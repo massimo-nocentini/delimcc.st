@@ -4,7 +4,6 @@ framesForShot
 
 	| top |
 	template ifNotNil: [ ^ template instantiate ].
-	self ensureDivorced.
 	top := from.
 	from := nil.
 	"No send since template was tested, so a single invocation takes my contexts, even when other processes invoke me too: they wait for my template."
@@ -16,4 +15,6 @@ framesForShot
 		self awaitTemplate.
 		^ self framesForShot ].
 	"An error or a terminate in the copier gives my contexts back, so that I stay invocable."
-	^ [ self framesForFirstShotFrom: top ] ifCurtailed: [ template ifNil: [ from := top ] ]
+	^ [
+	  self primitiveDivorceStackSlice: top.
+	  self framesForFirstShotFrom: top ] ifCurtailed: [ template ifNil: [ from := top ] ]
