@@ -5,6 +5,7 @@ framesForLastShot
 	| top |
 	template ifNotNil: [ ^ template instantiate ].
 	originals ifNotNil: [ ^ self framesForShot ].
+	self ensureDivorced.
 	top := from.
 	from := nil.
 	"No send since template was tested, as in #framesForShot."

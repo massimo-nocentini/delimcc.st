@@ -4,6 +4,7 @@ framesForShot
 
 	| top |
 	template ifNotNil: [ ^ template instantiate ].
+	self ensureDivorced.
 	top := from.
 	from := nil.
 	"No send since template was tested, so a single invocation takes my contexts, even when other processes invoke me too: they wait for my template."

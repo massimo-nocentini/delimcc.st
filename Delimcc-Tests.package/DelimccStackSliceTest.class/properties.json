@@ -1,0 +1,11 @@
+{
+	"commentStamp" : "",
+	"super" : "DelimccTestCase",
+	"category" : "Delimcc-Tests",
+	"classinstvars" : [ ],
+	"pools" : [ ],
+	"classvars" : [ ],
+	"instvars" : [ ],
+	"name" : "DelimccStackSliceTest",
+	"type" : "normal"
+}
