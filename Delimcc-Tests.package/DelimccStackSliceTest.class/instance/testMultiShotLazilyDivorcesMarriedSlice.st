@@ -10,4 +10,4 @@ testMultiShotLazilyDivorcesMarriedSlice
 			m2 := k isStackSliceMarried.
 			v2 := k value: 2.
 			{ m1. v1. m2. v2 } ]) ].
-	self assert: result equals: #( true 101 false 102 )
+	self assert: result equals: { self vmSlicesStackPages. 101. false. 102 }

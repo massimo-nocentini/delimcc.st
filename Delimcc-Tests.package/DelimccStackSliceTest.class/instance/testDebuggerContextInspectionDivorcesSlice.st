@@ -8,7 +8,7 @@ testDebuggerContextInspectionDivorcesSlice
 	ctx := capturedK context.
 	m2 := capturedK isStackSliceMarried.
 	resumed := capturedK value: 41.
-	self assert: m1.
+	self assert: m1 equals: self vmSlicesStackPages.
 	self assert: ctx isContext.
 	self deny: m2.
 	self assert: resumed equals: 42
