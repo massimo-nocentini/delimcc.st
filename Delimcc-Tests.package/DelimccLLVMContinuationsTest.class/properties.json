@@ -1,0 +1,13 @@
+{
+	"commentStamp" : "",
+	"super" : "DelimccTestCase",
+	"category" : "Delimcc-Tests",
+	"classinstvars" : [ ],
+	"pools" : [ ],
+	"classvars" : [ ],
+	"instvars" : [
+		"log"
+	],
+	"name" : "DelimccLLVMContinuationsTest",
+	"type" : "normal"
+}

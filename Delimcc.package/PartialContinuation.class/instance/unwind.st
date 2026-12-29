@@ -9,6 +9,7 @@ unwind
 	"No send since template was tested, as in #framesForShot, which gives my contexts back in the same way."
 	top ifNil: [ ^ self ].
 	([
+	 self primitiveDivorceStackSlice: top.
 	 self signalIfResumed: (frames := self framesFrom: top upTo: nil).
 	 self keep: (DelimccSliceCopier templateOf: frames) ] ifCurtailed: [ template ifNil: [ from := top ] ])
 		ifTrue: [

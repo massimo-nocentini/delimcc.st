@@ -8,7 +8,7 @@ Signal MissingResetException, and change nothing, when no delimiter of mine is t
 	(self
 		 primitiveCaptureStackSlice: aContext
 		 prompt: self
-		 delimitMethod: (DelimccPrompt >> #delimit:)
+		 delimitMethod: #delimit:
 		 includeDelimiter: aBoolean
 		 into: pair) ifNotNil: [
 		^ PartialContinuation new prompt: self from: pair first to: pair second ].

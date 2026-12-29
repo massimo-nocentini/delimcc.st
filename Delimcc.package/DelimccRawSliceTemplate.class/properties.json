@@ -1,0 +1,14 @@
+{
+	"commentStamp" : "",
+	"super" : "Object",
+	"category" : "Delimcc-Core",
+	"classinstvars" : [ ],
+	"pools" : [ ],
+	"classvars" : [ ],
+	"instvars" : [
+		"pair",
+		"cachedTemplate"
+	],
+	"name" : "DelimccRawSliceTemplate",
+	"type" : "normal"
+}

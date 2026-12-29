@@ -16,5 +16,6 @@ framesForShot
 		^ self framesForShot ].
 	"An error or a terminate in the copier gives my contexts back, so that I stay invocable."
 	^ [
+	  template ifNotNil: [ ^ template instantiate ].
 	  self primitiveDivorceStackSlice: top.
 	  self framesForFirstShotFrom: top ] ifCurtailed: [ template ifNil: [ from := top ] ]

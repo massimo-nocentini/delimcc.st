@@ -23,12 +23,50 @@ Each call copies the contexts down to the #reset, so it costs as much as their n
 With no #reset around me, I delimit myself, and k can only escape from me.
 "
 
-	| delimiter k |
-	delimiter := (DelimccPrompt reset delimiterFrom: thisContext sender)
+	| resetPrompt mask delimiter k |
+	resetPrompt := DelimccPrompt reset.
+	mask := self
+		        primitiveCallCCClassify: self
+		        prompt: resetPrompt
+		        delimitMethod: #delimit:.
+	mask ifNotNil: [
+		(mask bitAnd: 4) ~= 0 ifTrue: [
+			^ (mask bitAnd: 1) ~= 0
+				  ifTrue: [ self value: nil ]
+				  ifFalse: [ [ self value: nil ] reset ] ].
+		(mask bitAnd: 8) ~= 0 ifTrue: [
+			^ (mask bitAnd: 1) ~= 0
+				  ifTrue: [ self value: [ :x | ^ x ] ]
+				  ifFalse: [ [ self callccEscape ] reset ] ].
+		(mask bitAnd: 1) = 0 ifTrue: [ ^ [ self callcc ] reset ].
+		(mask bitAnd: 18) = 16 ifTrue: [
+			| pair home |
+			pair := Array new: 2.
+			(self
+				 primitiveCaptureCallCCRawSlicePrompt: resetPrompt
+				 delimitMethod: #delimit:
+				 into: pair) ifNotNil: [
+				home := thisContext.
+				^ self value: [ :x |
+					  (home isDead not and: [ thisContext hasSender: home ])
+						  ifTrue: [ ^ x ]
+						  ifFalse: [
+							  self
+								  primitiveReenterCallCCRawSliceOops: (pair at: 1)
+								  meta: (pair at: 2)
+								  prompt: resetPrompt
+								  delimitMethod: #delimit:
+								  value: x.
+							  [ :k1 |
+							  (DelimccRawSliceTemplate pair: pair)
+								  asPartialContinuationFor: resetPrompt
+								  value: x ] shift ] ] ] ] ].
+
+	delimiter := (resetPrompt delimiterFrom: thisContext sender)
 		             ifNil: [ ^ [ self callcc ] reset ].
 
 	k := PartialContinuation new
-		     prompt: DelimccPrompt reset
+		     prompt: resetPrompt
 		     copying: thisContext sender
 		     upTo: delimiter sender.
 
